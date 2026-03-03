@@ -10,8 +10,6 @@ return {
     { '<leader>f',  function() require('telescope.builtin').find_files({no_ignore = true}) end },
     { '<leader>b',  function() require('telescope.builtin').buffers() end },
     { '<leader>er', function() require('telescope.builtin').oldfiles({ cwd_only = true }) end },
-    { '<leader>d',  function() require('telescope.builtin').diagnostics({ bufnr = 0 }) end },
-    { '<leader>D',  function() require('telescope.builtin').diagnostics() end },
     { '<leader>/',  function() require('telescope.builtin').current_buffer_fuzzy_find() end },
     { '<leader>;',  function() require('telescope.builtin').resume() end },
     { '<leader>g', function()

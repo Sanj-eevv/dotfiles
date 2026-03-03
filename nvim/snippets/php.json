@@ -1,0 +1,27 @@
+{
+	"Public method": {
+		"prefix": "pubf",
+		"body": ["public function ${1:name}(${2}): ${3:void}", "{", "\t${0}", "}"],
+		"description": "Public method"
+	},
+	"Protected method": {
+		"prefix": "prof",
+		"body": ["protected function ${1:name}(${2}): ${3:void}", "{", "\t${0}", "}"],
+		"description": "Protected method"
+	},
+	"Private method": {
+		"prefix": "prif",
+		"body": ["private function ${1:name}(${2}): ${3:void}", "{", "\t${0}", "}"],
+		"description": "Private method"
+	},
+	"Test method prefix": {
+		"prefix": "testt",
+		"body": ["public function test_${1:name}()", "{", "\t${0}", "}"],
+		"description": "Test method (prefix style)"
+	},
+	"Test method annotation": {
+		"prefix": "testa",
+		"body": ["/** @test */", "public function ${1:name}()", "{", "\t${0}", "}"],
+		"description": "Test method (annotation style)"
+	}
+}

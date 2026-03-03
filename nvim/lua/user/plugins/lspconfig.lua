@@ -43,21 +43,27 @@ return {
 
 			vim.lsp.inlay_hint.enable(true)
 
-			-- Navigation
-			vim.keymap.set("n", "gd", "<cmd>Telescope lsp_definitions<CR>", { desc = "Go to definition" })
-			vim.keymap.set("n", "gt", "<cmd>Telescope lsp_type_definitions<CR>", { desc = "Go to type definition" })
-			vim.keymap.set("n", "gi", "<cmd>Telescope lsp_implementations<CR>", { desc = "Go to implementation" })
-			vim.keymap.set("n", "gr", "<cmd>Telescope lsp_references<CR>", { desc = "Go to references" })
+			vim.api.nvim_create_autocmd("LspAttach", {
+				callback = function(args)
+					local buf = args.buf
 
-			-- Actions
-			vim.keymap.set("n", "<leader>a", vim.lsp.buf.code_action, { desc = "Code action" })
-			vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover documentation" })
-			vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename symbol" })
+					-- Navigation
+					vim.keymap.set("n", "gd", "<cmd>Telescope lsp_definitions<CR>", { buffer = buf, desc = "Go to definition" })
+					vim.keymap.set("n", "gt", "<cmd>Telescope lsp_type_definitions<CR>", { buffer = buf, desc = "Go to type definition" })
+					vim.keymap.set("n", "gi", "<cmd>Telescope lsp_implementations<CR>", { buffer = buf, desc = "Go to implementation" })
+					vim.keymap.set("n", "gr", "<cmd>Telescope lsp_references<CR>", { buffer = buf, desc = "Go to references" })
 
-			-- Inlay hints toggle
-			vim.keymap.set("n", "<leader>uh", function()
-				vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-			end, { desc = "Toggle inlay hints" })
+					-- Actions
+					vim.keymap.set("n", "<leader>a", vim.lsp.buf.code_action, { buffer = buf, desc = "Code action" })
+					vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = buf, desc = "Hover documentation" })
+					vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { buffer = buf, desc = "Rename symbol" })
+
+					-- Inlay hints toggle
+					vim.keymap.set("n", "<leader>uh", function()
+						vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+					end, { buffer = buf, desc = "Toggle inlay hints" })
+				end,
+			})
 		end,
 	},
 }
