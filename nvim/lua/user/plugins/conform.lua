@@ -32,11 +32,11 @@ return {
 	opts = {
 		formatters_by_ft = {
 			php = { "pint", lsp_format = "fallback" },
-			javascript = { "prettierd" },
-			typescript = { "prettierd" },
-			typescriptreact = { "prettierd" },
-			javascriptreact = { "prettierd" },
-			vue = { "prettierd" },
+			javascript = { "eslint_d", "prettierd" },
+			typescript = { "eslint_d", "prettierd" },
+			typescriptreact = { "eslint_d", "prettierd" },
+			javascriptreact = { "eslint_d", "prettierd" },
+			vue = { "eslint_d", "prettierd" },
 			css = { "prettierd" },
 			scss = { "prettierd" },
 			html = { "prettierd" },
