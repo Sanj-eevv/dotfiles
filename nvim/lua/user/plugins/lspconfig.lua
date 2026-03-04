@@ -1,4 +1,4 @@
-local servers = { "lua_ls", "intelephense", "ts_ls", "vue_ls", "tailwindcss", "bashls", "harper_ls" }
+local servers = { "lua_ls", "intelephense", "ts_ls", "vue_ls", "tailwindcss", "bashls", "typos_lsp" }
 
 return {
 	{
@@ -16,28 +16,9 @@ return {
 			"b0o/schemastore.nvim",
 			"saghen/blink.cmp",
 		},
-		opts = {
-			servers = {
-				harper_ls = {
-					settings = {
-						harper = {
-							linters = {
-								sentence_capitalization = false,
-								spell_check = true,
-								repeated_words = true,
-							},
-						},
-					},
-				},
-			},
-		},
-		config = function(_, opts)
+		config = function()
 			local capabilities = require("blink.cmp").get_lsp_capabilities()
 			vim.lsp.config("*", { capabilities = capabilities })
-
-			for server, server_opts in pairs(opts.servers or {}) do
-				vim.lsp.config(server, server_opts)
-			end
 
 			vim.lsp.enable(servers)
 
