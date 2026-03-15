@@ -1,5 +1,4 @@
-local servers = { "lua_ls", "intelephense", "ts_ls", "vue_ls", "tailwindcss", "bashls", "typos_lsp" }
-
+local servers = { "lua_ls", "ts_ls", "intelephense", "vue_ls", "tailwindcss", "bashls", "harper_ls" }
 return {
 	{
 		"williamboman/mason-lspconfig.nvim",
@@ -22,17 +21,35 @@ return {
 
 			vim.lsp.enable(servers)
 
-			vim.lsp.inlay_hint.enable(true)
-
 			vim.api.nvim_create_autocmd("LspAttach", {
 				callback = function(args)
 					local buf = args.buf
 
 					-- Navigation
-					vim.keymap.set("n", "gd", "<cmd>Telescope lsp_definitions<CR>", { buffer = buf, desc = "Go to definition" })
-					vim.keymap.set("n", "gt", "<cmd>Telescope lsp_type_definitions<CR>", { buffer = buf, desc = "Go to type definition" })
-					vim.keymap.set("n", "gi", "<cmd>Telescope lsp_implementations<CR>", { buffer = buf, desc = "Go to implementation" })
-					vim.keymap.set("n", "gr", "<cmd>Telescope lsp_references<CR>", { buffer = buf, desc = "Go to references" })
+					vim.keymap.set(
+						"n",
+						"gd",
+						"<cmd>Telescope lsp_definitions<CR>",
+						{ buffer = buf, desc = "Go to definition" }
+					)
+					vim.keymap.set(
+						"n",
+						"gt",
+						"<cmd>Telescope lsp_type_definitions<CR>",
+						{ buffer = buf, desc = "Go to type definition" }
+					)
+					vim.keymap.set(
+						"n",
+						"gi",
+						"<cmd>Telescope lsp_implementations<CR>",
+						{ buffer = buf, desc = "Go to implementation" }
+					)
+					vim.keymap.set(
+						"n",
+						"gr",
+						"<cmd>Telescope lsp_references<CR>",
+						{ buffer = buf, desc = "Go to references" }
+					)
 
 					-- Actions
 					vim.keymap.set("n", "<leader>a", vim.lsp.buf.code_action, { buffer = buf, desc = "Code action" })

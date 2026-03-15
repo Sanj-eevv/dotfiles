@@ -47,3 +47,7 @@ vim.keymap.set("n", "U", "<C-r>")
 
 -- diagnostic hover
 vim.keymap.set("n", "<leader>ee", vim.diagnostic.open_float, { desc = "Show diagnostic at cursor" })
+
+-- Splits
+vim.keymap.set("n", "<leader>|", "<C-w>v", { desc = "Vertical split" })
+vim.keymap.set("n", "<leader>-", "<C-w>s", { desc = "Horizontal split" })

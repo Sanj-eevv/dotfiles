@@ -166,6 +166,10 @@ return {
         fg = util.darken(c.bg_dark, 0.85, '#000000'),
         bg = util.darken(c.bg_dark, 0.85, '#000000'),
       }
+
+      hl.WinSeparator = {
+        fg = c.blue0,
+      }
     end,
   },
   config = function(plugin, opts)

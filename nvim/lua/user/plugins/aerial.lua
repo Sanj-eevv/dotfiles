@@ -7,5 +7,12 @@ return {
 	keys = {
 		{ "<leader>o", "<cmd>AerialToggle<CR>", desc = "Toggle outline" },
 	},
-	opts = {},
+	opts = {
+		keymaps = {
+			["{"] = false,
+			["}"] = false,
+			["j"] = "actions.next",
+			["k"] = "actions.prev",
+		},
+	},
 }
