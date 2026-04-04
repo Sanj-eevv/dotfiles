@@ -19,6 +19,18 @@ return {
 			local capabilities = require("blink.cmp").get_lsp_capabilities()
 			vim.lsp.config("*", { capabilities = capabilities })
 
+			vim.lsp.config("harper_ls", {
+				settings = {
+					["harper-ls"] = {
+						linters = {
+							sentence_capitalization = false,
+							SpellCheck = false,
+							LongSentences = false,
+						},
+					},
+				},
+			})
+
 			vim.lsp.enable(servers)
 
 			vim.api.nvim_create_autocmd("LspAttach", {
