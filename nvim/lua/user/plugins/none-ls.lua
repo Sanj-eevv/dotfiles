@@ -18,6 +18,7 @@ return {
 					"pint",
 					"eslint_d",
 					"prettierd",
+					"gofumpt",
 				},
 				automatic_installation = true,
 			})
@@ -34,6 +35,7 @@ return {
 					require("none-ls.code_actions.eslint_d"),
 					null_ls.builtins.diagnostics.todo_comments,
 					null_ls.builtins.diagnostics.trail_space,
+					null_ls.builtins.formatting.goimports_reviser,
 				},
 			})
 		end,

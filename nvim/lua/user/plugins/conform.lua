@@ -47,6 +47,7 @@ return {
 			lua = { "stylua" },
 			tailwind = { "prettierd" },
 			sh = { "shfmt" },
+			go = { "gofumpt" },
 		},
 	},
 }
