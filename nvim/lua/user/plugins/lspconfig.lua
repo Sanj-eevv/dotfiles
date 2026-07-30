@@ -1,4 +1,13 @@
-local servers = { "lua_ls", "ts_ls", "intelephense", "vue_ls", "tailwindcss", "bashls", "harper_ls", "gopls" }
+local servers = {
+	"lua_ls",
+	"ts_ls",
+	"intelephense",
+	"vue_ls",
+	"tailwindcss",
+	"bashls",
+	"harper_ls",
+	"gopls",
+}
 return {
 	{
 		"williamboman/mason-lspconfig.nvim",
