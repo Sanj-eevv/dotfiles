@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Neovim
@@ -20,6 +19,10 @@ ln -s $DOTFILES/scripts/t $HOME/.local/bin/t
 ## Commit
 rm -rf $HOME/.local/bin/commit
 ln -s $DOTFILES/scripts/commit $HOME/.local/bin/commit
+
+# Dinky
+rm -rf $HOME/.config/dinky
+ln -s $DOTFILES/dinky $HOME/.config/dinky
 
 # Add PATH to zshrc
 touch ~/.zshrc

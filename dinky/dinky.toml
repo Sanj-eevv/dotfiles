@@ -1,0 +1,115 @@
+#:schema https://dinky.rodeo/schemas/dinky.json
+# ~/.config/dinky/dinky.toml. Saved changes take effect at once.
+# A key you leave out keeps the value shown here.
+# Every key and command: https://dinky.rodeo/configuration/
+
+start-at-login = true
+workspaces = 2                  # across all displays, one native Space each
+default-layout = 'tiles'        # tiles (dwindle) | dwindle | accordion | fixed | scrolling
+default-tiling = true           # false leaves workspaces untiled unless overridden
+follow-app-activation = true    # Cmd-Tab and Dock clicks switch Spaces the fast way
+float-windows-without-fullscreen = true   # progress windows, About, Calculator and the like float
+
+[scrolling]
+column-width = 0.49             # a new column's share of the display; a lone column fills it
+
+[gaps]
+inner = 12                       # or { horizontal = 8, vertical = 8 }
+outer = {top = 40, bottom = 8, left = 8, right = 8}                      # or { top = 8, bottom = 8, left = 8, right = 8 }
+
+[workspace-to-display]
+2 = 'secondary'
+
+# Overrides for one display.
+[display.main]
+gaps.outer.top = 44
+
+[borders]
+enabled = true
+width = 4
+active-color = '#FF3B30ee'
+inactive-color = '#eeeeee55'
+order = 'below'                 # below | above (a click-through ring over the window)
+exclude-apps = [
+  'com.brnbw.Leader-Key',
+]
+
+[focus-follows-mouse]
+enabled = false
+delay-ms = 50                  # how long the pointer rests on a window before it takes focus
+accordion-edges = true          # resting on a peeking accordion edge focuses that window
+
+[animations]
+enabled = true                  # windows glide to their tiles; off while Reduce Motion is on
+duration-ms = 150               # roughly how long a window takes to arrive
+
+[drag]
+placeholders = true             # outline where a dragged tile came from and the tile it will swap with
+
+# Which key of each pair bindings answer to: both | left | right. With alt = 'left',
+# right Option still types special characters.
+[modifiers]
+alt = 'both'
+ctrl = 'both'
+cmd = 'both'
+shift = 'both'
+
+# dinky commands run on events. exec-and-forget gets $DINKY_WORKSPACE, $DINKY_PREV_WORKSPACE and $DINKY_DISPLAY
+# in the workspace hooks, and $DINKY_MODE, $DINKY_PREV_MODE in mode-changed.
+# [hooks]
+# startup = ['exec-and-forget brew services restart sketchybar']
+# workspace-changed = ['exec-and-forget sketchybar --trigger workspace_change']
+# focus-changed = []
+# mode-changed = []
+
+# Every rule whose conditions all match a new window runs, in order.
+[[rules]]
+app-id = 'com.apple.systempreferences'   # also: app-name, title (regexes), kind (normal|dialog|sheet|panel)
+run = 'layout floating'
+
+[[rules]]
+app-id = 'com.apple.finder'
+run = 'layout floating'
+
+[[rules]]
+app-id = 'com.apple.Preview'
+run = 'layout floating'
+
+[mode.main]
+cmd-left = 'workspace prev'
+cmd-right = 'workspace next'
+cmd-1 = 'workspace 1'
+cmd-2 = 'workspace 2'
+# cmd-3 = 'workspace 3'
+# cmd-4 = 'workspace 4'
+# cmd-5 = 'workspace 5'
+# cmd-6 = 'workspace 6'
+# cmd-7 = 'workspace 7'
+# cmd-8 = 'workspace 8'
+# cmd-9 = 'workspace 9'
+cmd-shift-1 = 'move-window-to-workspace 1 --follow'
+cmd-shift-2 = 'move-window-to-workspace 2 --follow'
+# cmd-shift-3 = 'move-window-to-workspace 3 --follow'
+# cmd-shift-4 = 'move-window-to-workspace 4 --follow'
+# cmd-shift-5 = 'move-window-to-workspace 5 --follow'
+# cmd-shift-6 = 'move-window-to-workspace 6'
+# cmd-shift-7 = 'move-window-to-workspace 7'
+# cmd-shift-8 = 'move-window-to-workspace 8'
+# cmd-shift-9 = 'move-window-to-workspace 9'
+cmd-tab = 'workspace-back-and-forth'
+ctrl-h = 'focus left --boundaries workspace --boundaries-action wrap-around-the-workspace'
+ctrl-j = 'focus down --boundaries workspace --boundaries-action wrap-around-the-workspace'
+ctrl-k = 'focus up --boundaries workspace --boundaries-action wrap-around-the-workspace'
+ctrl-l = 'focus right --boundaries workspace --boundaries-action wrap-around-the-workspace'
+cmd-shift-h = 'move left'
+cmd-shift-j = 'move down'
+cmd-shift-k = 'move up'
+cmd-shift-l = 'move right'
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+cmd-f = 'fullscreen'
+# cmd-shift-f = 'layout floating tiling'
+alt-comma = 'layout accordion tiles'
+alt-slash = 'layout floating tiles'
+cmd-shift-m = 'move-window-to-display next --follow'
+# alt-shift-semicolon = 'mode service'
